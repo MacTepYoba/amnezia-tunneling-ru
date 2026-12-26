@@ -1,0 +1,85 @@
+name: Sync upstream Amnezia lists
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amnezia-upstream-lists
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository != 'lib4u/amnezia-tunneling-ru'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
+    steps:
+      - name: Checkout own repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Download one consistent upstream snapshot
+        id: upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          upstream_dir="$(mktemp -d "$RUNNER_TEMP/amnezia-upstream.XXXXXX")"
+          snapshot_dir="$(mktemp -d "$RUNNER_TEMP/amnezia-lists.XXXXXX")"
+          git -C "$upstream_dir" init --quiet
+          git -C "$upstream_dir" fetch --no-tags --depth=1 \
+            https://github.com/lib4u/amnezia-tunneling-ru.git refs/heads/main
+          revision="$(git -C "$upstream_dir" rev-parse FETCH_HEAD)"
+          for name in amnezia.json amnezia-ip-lite.json amnezia-ip.json; do
+            git -C "$upstream_dir" show "$revision:$name" > "$snapshot_dir/$name"
+          done
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "snapshot_dir=$snapshot_dir" >> "$GITHUB_OUTPUT"
+          echo "Upstream revision: $revision"
+
+      - name: Validate and convert JSON to TXT
+        env:
+          SNAPSHOT_DIR: ${{ steps.upstream.outputs.snapshot_dir }}
+        run: python3 scripts/sync_upstream_lists.py --source "$SNAPSHOT_DIR" --output .
+
+      - name: Commit only when list contents change
+        env:
+          UPSTREAM_REVISION: ${{ steps.upstream.outputs.revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- amnezia.json amnezia-ip-lite.json amnezia-ip.json \
+            amnezia.txt amnezia-ip-lite.txt amnezia-ip.txt
+          if git diff --cached --quiet; then
+            echo "Lists already up to date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Sync Amnezia lists from upstream ${UPSTREAM_REVISION:0:12}"
+            git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
+          fi
+
+      # Remove this step if release assets are not needed.
+      - name: Publish latest release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(amnezia.json amnezia-ip-lite.json amnezia-ip.json
+                 amnezia.txt amnezia-ip-lite.txt amnezia-ip.txt)
+          if gh release view latest --json tagName > /dev/null 2>&1; then
+            gh release upload latest "${files[@]}" --clobber
+          else
+            gh release create latest "${files[@]}" \
+              --target "$DEFAULT_BRANCH" --title "Latest Amnezia lists" \
+              --notes "Automatically mirrored from https://github.com/lib4u/amnezia-tunneling-ru with TXT conversions."
+          fi
