@@ -1,118 +1,191 @@
 # 🇷🇺 Amnezia Tunneling RU — российские сайты в обход VPN
 
-> 🔥 **Ищете надёжный VPN, который точно работает в России?**
-> Рекомендуем проверенный сервис [**wpn.me**](https://wpnme.cc/?campaign=github) — полная поддержка **Amnezia 3.1 и 2.0**, а также современных протоколов **VLESS**, **Hysteria2**, **TrustTunnel**, устойчивых к блокировкам. Работает даже в условиях «белых списков».
-> 👉 [**Попробовать wpn.me**](https://wpnme.cc/?campaign=github)
+[![Sync upstream Amnezia lists](https://github.com/MacTepYoba/amnezia-tunneling-ru/actions/workflows/sync-upstream-lists.yml/badge.svg)](https://github.com/MacTepYoba/amnezia-tunneling-ru/actions/workflows/sync-upstream-lists.yml)
+[![Latest Release](https://img.shields.io/github/v/release/MacTepYoba/amnezia-tunneling-ru?label=release)](https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/tag/latest)
 
-[![Build Amnezia Domain List](https://github.com/lib4u/amnezia-tunneling-ru/actions/workflows/build.yml/badge.svg)](https://github.com/lib4u/amnezia-tunneling-ru/actions/workflows/build.yml)
-[![Latest Release](https://img.shields.io/github/v/release/lib4u/amnezia-tunneling-ru?label=release)](https://github.com/lib4u/amnezia-tunneling-ru/releases/latest)
+Автоматически обновляемые списки российских доменов, IP-адресов и подсетей для раздельного туннелирования (split tunneling).
 
-**Самый полный, актуальный и автоматически обновляемый список российских доменов** для раздельного туннелирования (split tunneling) в [Amnezia VPN](https://amnezia.org).
+Репозиторий представляет собой форк проекта [lib4u/amnezia-tunneling-ru](https://github.com/lib4u/amnezia-tunneling-ru), дополненный текстовыми списками для **Shadowrocket** и других инструментов, работающих со списками адресов в формате TXT.
 
-**1900+ доменов** из **80 категорий**. Список собирается **автоматически каждый день** из официальной базы [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) — той самой, которую использует весь мир для geosite-правил в Xray/V2Ray. Вам не нужно ждать, пока кто-то вручную добавит новый домен Сбера — он приедет сам.
+- **JSON** — оригинальный формат для [Amnezia VPN](https://amnezia.org).
+- **TXT** — списки для Shadowrocket, маршрутизаторов и других приложений, принимающих домены, IP-адреса и CIDR в текстовом виде.
+
+## 🆕 Изменения в форке
+
+- Добавлено автоматическое получение актуальных JSON-списков из оригинального репозитория.
+- Сформированы три дополнительных списка в формате **TXT для Shadowrocket**: `amnezia.txt`, `amnezia-ip-lite.txt` и `amnezia-ip.txt`.
+- JSON-файлы сохраняются без изменения исходного содержимого.
+- При конвертации извлекаются домены, IP-адреса и CIDR; дубликаты удаляются.
+- Обновление выполняется каждые 6 часов средствами GitHub Actions после включения соответствующего workflow.
+- Все шесть файлов публикуются в репозитории и в релизе `latest`.
 
 ## 📥 Скачать
 
-В репозитории три списка — выбирайте под свою задачу:
+### JSON — Amnezia VPN
 
-| Файл | Что внутри | Кому подходит |
+| Файл | Содержимое | Назначение |
 |---|---|---|
-| [**amnezia.json**](https://github.com/lib4u/amnezia-tunneling-ru/releases/download/latest/amnezia.json) | 2000+ доменов российских сервисов + локальные зоны (localhost, lan, home.arpa) | Точечный обход: только известные RU-сервисы идут мимо VPN |
-| [**amnezia-ip-lite.json**](https://github.com/lib4u/amnezia-tunneling-ru/releases/download/latest/amnezia-ip-lite.json) | ~650 IPv4-подсетей — только сети, где реально живут сервисы из наших категорий | **Android и iOS.** Компактный и точный: работает там, где полный IP-список не поднимается |
-| [**amnezia-ip.json**](https://github.com/lib4u/amnezia-tunneling-ru/releases/download/latest/amnezia-ip.json) | 12 800+ IPv4-подсетей (CIDR) — **весь российский сегмент интернета** | Десктоп, максимальное покрытие: любой RU-адрес идёт напрямую |
+| [**amnezia.json**](https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia.json) | Домены российских сервисов, локальные зоны и связанные IP-адреса | Точечное раздельное туннелирование |
+| [**amnezia-ip-lite.json**](https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia-ip-lite.json) | Сокращённый список российских IPv4-подсетей | Компактный вариант, в том числе для мобильных устройств |
+| [**amnezia-ip.json**](https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia-ip.json) | Полный список российских IPv4-подсетей (CIDR) | Максимальное покрытие |
 
-**Постоянные ссылки** (файлы под ними всегда свежие, можно использовать в автоматизации):
+### TXT — Shadowrocket
 
+| Файл | Содержимое | Назначение |
+|---|---|---|
+| [**amnezia.txt**](https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia.txt) | Домены и IP-адреса | Список адресов российских сервисов |
+| [**amnezia-ip-lite.txt**](https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia-ip-lite.txt) | Сокращённый список IPv4 CIDR | Компактный список сетей |
+| [**amnezia-ip.txt**](https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia-ip.txt) | Полный список IPv4 CIDR | Максимальное покрытие российских сетей |
+
+Все TXT-файлы содержат по одному значению на строку, без дубликатов, кавычек, запятых и JSON-разметки. Кодировка UTF-8 без BOM.
+
+> TXT-файлы представляют собой обычные адресные списки без префиксов типов правил и политик маршрутизации. Для использования в Shadowrocket выбирайте соответствующий режим работы со списком или преобразуйте его в нужный формат правил.
+
+> Количество доменов и IP-подсетей меняется при обновлениях исходных данных. При использовании на мобильных устройствах сначала попробуйте компактный вариант Lite: большой список маршрутов может повышать нагрузку или не поддерживаться конкретным клиентом.
+
+## 🔗 Постоянные ссылки
+
+После первого успешного запуска workflow файлы будут доступны в релизе `latest` и напрямую в ветке `main`.
+
+### GitHub Releases — JSON
+
+```text
+https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia.json
+https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia-ip-lite.json
+https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia-ip.json
 ```
-https://github.com/lib4u/amnezia-tunneling-ru/releases/download/latest/amnezia.json
-https://github.com/lib4u/amnezia-tunneling-ru/releases/download/latest/amnezia-ip.json
-https://github.com/lib4u/amnezia-tunneling-ru/releases/download/latest/amnezia-ip-lite.json
+
+### GitHub Releases — TXT
+
+```text
+https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia.txt
+https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia-ip-lite.txt
+https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia-ip.txt
 ```
 
-или напрямую из репозитория: `https://raw.githubusercontent.com/lib4u/amnezia-tunneling-ru/main/amnezia.json`
+### Прямые ссылки — Raw JSON
 
-> 💡 **Почему IP-список надёжнее доменного:** по [документации Amnezia](https://docs.amnezia.org/documentation/instructions/vpn-split-tunneling/), домен из списка резолвится в IP один раз при добавлении и дальше автоматически не обновляется. CIDR-подсети работают всегда. Доменный список удобен для точечной настройки, IP-список — для режима «всё российское напрямую». На слабых устройствах большой IP-список может импортироваться заметно дольше — это нормально.
+```text
+https://raw.githubusercontent.com/MacTepYoba/amnezia-tunneling-ru/main/amnezia.json
+https://raw.githubusercontent.com/MacTepYoba/amnezia-tunneling-ru/main/amnezia-ip-lite.json
+https://raw.githubusercontent.com/MacTepYoba/amnezia-tunneling-ru/main/amnezia-ip.json
+```
 
-> ⚠️ **На Android и iOS берите `amnezia-ip-lite.json`, а не `amnezia-ip.json`.** 12 800 подсетей — это столько же маршрутов в таблице VPN-интерфейса, и мобильные клиенты на таком объёме не поднимают туннель вообще: подключение просто не устанавливается. Lite-версия содержит ~650 подсетей и лишена этой проблемы.
+### Прямые ссылки — Raw TXT
+
+```text
+https://raw.githubusercontent.com/MacTepYoba/amnezia-tunneling-ru/main/amnezia.txt
+https://raw.githubusercontent.com/MacTepYoba/amnezia-tunneling-ru/main/amnezia-ip-lite.txt
+https://raw.githubusercontent.com/MacTepYoba/amnezia-tunneling-ru/main/amnezia-ip.txt
+```
 
 ## 🚀 Зачем это нужно?
 
-Раздельное туннелирование делит трафик на два потока:
+Раздельное туннелирование позволяет маршрутизировать трафик выборочно: российские сервисы из списка могут использовать прямое подключение, а остальные ресурсы — VPN-туннель.
 
-- **Зарубежный и заблокированный трафик** (YouTube, Instagram, Twitter, независимые СМИ) идёт через зашифрованный туннель вашего VPN-сервера.
-- **Российские сервисы** (банки, Госуслуги, маркетплейсы, Яндекс) идут напрямую через провайдера, минуя VPN.
+Это помогает:
 
-Что это даёт:
-
-- 🏦 **Банки не блокируют вход и переводы** — никаких «подозрительных входов из Нидерландов», капч и звонков из службы безопасности.
-- 🏛️ **Госуслуги, налоговая и Мос.ру просто работают** — госсайты, параноидально режущие иностранные IP, видят ваш обычный адрес.
-- ⚡ **Максимальная скорость на локальных сайтах** — без лишнего крюка через другую страну.
-- 💾 **Экономия трафика VPS** — тяжёлое видео с Кинопоиска, VK Видео и RuTube не съедает лимит вашего сервера.
-- 🔕 **Включил и забыл** — Amnezia работает постоянно, а интернет ведёт себя так, как должен.
-- 🛡️ **Меньше шансов на блокировку вашего сервера** — вы не гоните через VPS трафик к российским ресурсам, которые логируют и жалуются в РКН.
+- уменьшить число срабатываний проверок безопасности у банков и государственных сервисов;
+- сократить задержку при обращении к локальным ресурсам;
+- снизить расход трафика VPN-сервера;
+- централизованно обновлять списки маршрутизации вместо ручного добавления доменов и подсетей.
 
 ## 📦 Что внутри
 
-Файл `amnezia.json` — **1900+ доменов**, покрывающих всю критическую цифровую инфраструктуру России:
+Доменные списки включают российские сервисы из различных категорий:
 
 | Категория | Примеры |
 |---|---|
-| 🏦 Банки и финансы | Сбербанк, Т-Банк, ВТБ, Альфа-Банк, Газпромбанк, НСПК (Мир), СБП, Мосбиржа, ЮMoney — 300+ доменов |
-| 🏛️ Государство | Госуслуги, Налоговая, Мос.ру, Росреестр, СФР, суды, Кремлин.ру — 140+ доменов |
-| 🛒 E-commerce и ритейл | Wildberries, Ozon, Яндекс Маркет, Авито, DNS, М.Видео, X5 (Пятёрочка, Перекрёсток), Магнит |
-| 💻 Технологии и поиск | Вся экосистема Яндекса, VK, Mail.ru, 2ГИС, Kaspersky, Dr.Web, Rambler |
-| 📰 Медиа и стриминг | Кинопоиск, Иви, Okko, RuTube, Wink, РБК, ТАСС, Дзен, Смотрим |
-| ✈️ Транспорт и путешествия | РЖД, Аэрофлот, S7, Победа, Aviasales, Туту.ру, Яндекс Go |
-| 📱 Телеком | МТС, Билайн, МегаФон, T2, Ростелеком, Дом.ру |
-| 🎓 Образование | Дневник.ру, МЭШ, РЭШ, Учи.ру, Stepik, сайты ВУЗов |
-| 🏥 Медицина | ЕМИАС, Инвитро, ЕАптека, Гемотест, ПроДокторов |
-| ☁️ Хостинг и инфраструктура | Selectel, Timeweb, Beget, REG.RU, CDN-домены Яндекса и VK |
+| 🏦 Банки и финансы | Сбербанк, Т-Банк, ВТБ, Альфа-Банк, Газпромбанк, НСПК |
+| 🏛️ Государственные сервисы | Госуслуги, ФНС, Росреестр, Мос.ру |
+| 🛒 Маркетплейсы и ритейл | Wildberries, Ozon, Яндекс Маркет, Авито, DNS |
+| 💻 Технологии и поиск | Яндекс, VK, Mail.ru, 2ГИС |
+| 📰 Медиа и стриминг | Кинопоиск, Иви, Okko, Rutube, РБК |
+| 🚂 Транспорт и путешествия | РЖД, Аэрофлот, S7, Победа, Aviasales |
+| 📱 Телеком | МТС, Билайн, МегаФон, T2, Ростелеком |
+| 🎓 Образование | Дневник.ру, РЭШ, Учи.ру, Stepik |
+| 🏥 Медицина | ЕМИАС, Инвитро, Гемотест, ПроДокторов |
+| ☁️ Хостинг и инфраструктура | Selectel, Timeweb, Beget, REG.RU |
 
-Плюс CDN- и служебные домены (yastatic.net, userapi.com, vk-cdn.net и т.п.), без которых российские сайты «наполовину не работают» через VPN.
+Также в исходные данные входят служебные домены и CDN, используемые российскими сервисами.
 
-## 🛠️ Как подключить в Amnezia VPN (1 минута)
+## 🛠️ Как подключить в Amnezia VPN
 
-1. Скачайте файл 👉 [**amnezia.json**](https://github.com/lib4u/amnezia-tunneling-ru/releases/download/latest/amnezia.json)
-2. Откройте **Amnezia VPN** (Windows, macOS, Linux, Android, iOS).
-3. Перейдите в **Настройки** (⚙️) → **Подключение**.
-4. Откройте **Раздельное туннелирование сайтов** (Site-based split tunneling).
-5. Выберите режим: **«Адреса из списка НЕ должны использовать VPN»** (Addresses from the list should not be accessed via VPN).
-6. Нажмите **⋮** (три точки) в правом верхнем углу → **Импорт** → укажите скачанный `amnezia.json`.
+1. Скачайте [**amnezia.json**](https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/download/latest/amnezia.json) или подходящий IP-список.
+2. Откройте Amnezia VPN.
+3. Перейдите в настройки подключения.
+4. Откройте раздел раздельного туннелирования сайтов.
+5. Выберите режим, в котором адреса из списка **не должны использовать VPN**.
+6. Импортируйте скачанный JSON-файл.
 
-Готово. Российские сайты пойдут напрямую, всё остальное — через туннель.
+Подробная инструкция: [раздельное туннелирование Amnezia VPN](https://docs.amnezia.org/documentation/instructions/vpn-split-tunneling/).
 
-### 👨‍👩‍👧 Для администраторов: раздать настройки семье и друзьям
+### 👨‍👩‍👧 Для администраторов
 
-Не нужно настраивать каждое устройство вручную:
+После настройки на своём устройстве проверьте возможность экспорта подключения вместе с нужными параметрами туннелирования в используемой версии клиента. Это поможет перенести конфигурацию на другие устройства.
 
-1. Настройте раздельное туннелирование у себя, как описано выше.
-2. В настройках сервера выберите **Поделиться подключением** (Share connection).
-3. Сгенерируйте `.vpn`-файл или QR-код — **настройки туннелирования сохранятся внутри профиля**.
-4. Отправьте файл/QR пользователям: после импорта у них всё работает из коробки.
+## 📱 Списки для Shadowrocket
+
+В этом форке дополнительно формируются три TXT-файла для использования в Shadowrocket и других инструментах маршрутизации. Выберите список в зависимости от требуемого покрытия:
+
+- [amnezia.txt](https://raw.githubusercontent.com/MacTepYoba/amnezia-tunneling-ru/main/amnezia.txt) — домены и IP-адреса;
+- [amnezia-ip-lite.txt](https://raw.githubusercontent.com/MacTepYoba/amnezia-tunneling-ru/main/amnezia-ip-lite.txt) — компактный список подсетей;
+- [amnezia-ip.txt](https://raw.githubusercontent.com/MacTepYoba/amnezia-tunneling-ru/main/amnezia-ip.txt) — полный список подсетей.
+
+Пример формата:
+
+```text
+example.ru
+192.0.2.10
+198.51.100.0/24
+```
+
+Адреса в примере условные. Политики маршрутизации (например, DIRECT) и требуемые типы правил задаются в клиенте или при формировании его конфигурации.
 
 ## ⚙️ Как устроено обновление
 
-Никакой ручной работы — всё делает GitHub Actions:
+Данные обновляются автоматически через [GitHub Actions](https://github.com/MacTepYoba/amnezia-tunneling-ru/actions).
 
-1. **Каждый день в 00:00 UTC** workflow клонирует свежую базу [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community).
-2. Скрипт [`scripts/extract_amnezia.py`](scripts/extract_amnezia.py) берёт 28 корневых российских категорий (`category-ru`, `category-bank-ru`, `category-gov-ru`, `yandex`, `vk`, `sber` и др.) и **рекурсивно разворачивает все `include:`** — получается 80 категорий.
-3. Результат конвертируется в формат Amnezia (`{"hostname": "...", "ip": ""}`), дедуплицируется и сортируется.
-4. Параллельно скрипт [`scripts/extract_ip.py`](scripts/extract_ip.py) скачивает полный список российских подсетей из [v2fly/geoip](https://github.com/v2fly/geoip) (`ru.txt`), отбрасывает IPv6 (Amnezia поддерживает только IPv4) и собирает `amnezia-ip.json`. Приватные диапазоны (`private.txt`) сюда намеренно **не** включаются: в split tunneling список означает «гнать напрямую», и `127.0.0.0/8`, `10.0.0.0/8`, `192.168.0.0/16`, `100.64.0.0/10` увели бы в туннель loopback, шлюз локальной сети и CGNAT-адрес клиента, полностью сломав подключение.
-5. Скрипт [`scripts/derive_ip.py`](scripts/derive_ip.py) собирает компактный `amnezia-ip-lite.json`: резолвит домены из категорий и заменяет каждый адрес на содержащий его префикс из `ru.txt`. Получается ~650 подсетей вместо 12 840 — и точнее, потому что внутри только сети реальных сервисов.
-6. Обновлённые файлы коммитятся в репозиторий и публикуются в релиз `latest`.
+1. Workflow [Sync upstream Amnezia lists](https://github.com/MacTepYoba/amnezia-tunneling-ru/actions/workflows/sync-upstream-lists.yml) запускается каждые 6 часов или вручную.
+2. Три исходных JSON-файла извлекаются из одного актуального коммита ветки `main` оригинального проекта [lib4u/amnezia-tunneling-ru](https://github.com/lib4u/amnezia-tunneling-ru).
+3. Скрипт [sync_upstream_lists.py](scripts/sync_upstream_lists.py) проверяет данные и извлекает значения из полей `hostname`, `ip` и `ips`.
+4. Удаляются дубликаты и создаются соответствующие TXT-файлы, строго по одному адресу или домену на строку.
+5. При изменении содержимого все шесть файлов сохраняются в основной ветке одним коммитом.
+6. JSON- и TXT-файлы публикуются в [релизе latest](https://github.com/MacTepYoba/amnezia-tunneling-ru/releases/tag/latest).
 
-Всё прозрачно: источник данных открыт, скрипт конвертации — 40 строк Python в этом репозитории.
+Если скачивание или проверка исходных данных завершатся ошибкой, предыдущие опубликованные списки сохраняются.
+
+Оригинальные списки собираются upstream-проектом на основе [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) и [v2fly/geoip](https://github.com/v2fly/geoip). Этот форк не пересобирает их самостоятельно: он синхронизирует готовые JSON и создаёт дополнительные TXT.
+
+## 📂 Структура репозитория
+
+```text
+amnezia-tunneling-ru/
+├── .github/workflows/
+│   └── sync-upstream-lists.yml
+├── scripts/
+│   └── sync_upstream_lists.py
+├── amnezia.json
+├── amnezia.txt
+├── amnezia-ip-lite.json
+├── amnezia-ip-lite.txt
+├── amnezia-ip.json
+├── amnezia-ip.txt
+└── README.md
+```
 
 ## 🤝 Как помочь проекту
 
-Интернет меняется каждый день: сервисы появляются, домены переезжают. Если какой-то российский сайт не открывается с включённым VPN и его нет в списке:
+- Сообщить о проблемах с TXT-конвертацией и синхронизацией: [MacTepYoba/amnezia-tunneling-ru/issues](https://github.com/MacTepYoba/amnezia-tunneling-ru/issues) (если раздел Issues включён).
+- Предложить новый домен или исправление адресных данных в [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community).
+- Поставить ⭐ этому репозиторию, если он оказался полезен.
 
-- **Лучший способ** — добавить домен в [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/master/data): оттуда он автоматически попадёт и в наш список, и в geosite-файлы всего мира.
-- Или откройте [Issue](https://github.com/lib4u/amnezia-tunneling-ru/issues) здесь — добавим категорию или домен в сборку.
-- Поставьте ⭐ репозиторию — так его найдёт больше людей.
+## 🔗 Источники и благодарности
+
+- [lib4u/amnezia-tunneling-ru](https://github.com/lib4u/amnezia-tunneling-ru) — оригинальный проект и источник JSON-списков.
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) — база доменных категорий.
+- [v2fly/geoip](https://github.com/v2fly/geoip) — база IP-подсетей.
 
 ---
 
-Свободный интернет — базовое право. Пользуйтесь им удобно.
-
-**Ключевые слова:** Amnezia VPN раздельное туннелирование, split tunneling Amnezia, список российских сайтов для VPN, исключения VPN Россия, Сбербанк через VPN, Госуслуги не работают с VPN, AmneziaWG настройка, json список сайтов amnezia, маршрутизация vpn россия, geosite ru amnezia.
+**Ключевые слова:** Amnezia VPN, Shadowrocket, split tunneling, раздельное туннелирование, список российских доменов, IP CIDR, TXT, JSON, VPN routing, Geosite RU.
